@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <!-- ─── Primary SEO ─────────────────────────────────────────── -->
-<title>Liquid Glass for React &amp; Next.js — LiquidGlass Playground</title>
+<title>Liquid Glass React &amp; Next.js Component — SVG Refraction | LiquidGlass</title>
 <meta name="description" content="Real liquid glass for React and Next.js: SVG refraction, not blur. Build glass navbars, buttons, cards and credit cards. ~3 KB, MIT. Try the live playground.">
 <meta name="keywords" content="liquid glass, liquid glass React, liquid glass Next.js, liquid-glass-component, glassmorphism, React glass component, iOS liquid glass, Apple liquid glass web, backdrop-filter, SVG feDisplacementMap, refraction effect, frosted glass, glass navbar, glass button, glass card, React UI component">
 <meta name="author" content="exist08">
@@ -54,7 +54,8 @@
   "image": "https://exist08.github.io/liquid-glass-component/og.png",
   "downloadUrl": "https://www.npmjs.com/package/liquid-glass-component",
   "installUrl": "https://www.npmjs.com/package/liquid-glass-component",
-  "softwareVersion": "1.1.4",
+  "softwareVersion": "1.1.5",
+  "dateModified": "2026-12-07",
   "softwareRequirements": "React 18+",
   "fileSize": "3KB",
   "programmingLanguage": ["TypeScript", "React"],
@@ -167,6 +168,14 @@
   /* ── Layout ── */
   .page { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
   .site-header { margin-bottom: 48px; }
+  .h1-sub { display: block; font-size: 0.5em; font-weight: 500; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
+  .lg-table { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--muted); }
+  .lg-table th, .lg-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .lg-table th { color: #fff; font-weight: 600; }
+  .lg-table td:first-child { color: #fff; }
+  .lg-steps { font-size: 12px; color: var(--muted); line-height: 1.7; padding-left: 18px; max-width: 720px; }
+  .lg-steps code, .lg-table code { font-family: var(--mono); font-size: 11px; color: #c4b5fd; }
+  .lg-wrap { overflow-x: auto; }
   h1 { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.2; }
   .lead { color: var(--muted); font-size: 13px; max-width: 640px; line-height: 1.6; }
   .lead a { color: #a78bfa; text-decoration: none; border-bottom: 1px solid rgba(167,139,250,0.3); }
@@ -522,7 +531,7 @@
 
 <div class="page">
   <header class="site-header">
-    <h1>💧 LiquidGlass</h1>
+    <h1>💧 LiquidGlass <span class="h1-sub">Liquid glass component for React &amp; Next.js</span></h1>
     <p class="lead">
       A single React &amp; Next.js component that renders <strong>real liquid glass</strong> —
       true refraction, not a blurred rectangle. Tweak every prop in the playground below and copy the matching TSX.
@@ -530,7 +539,7 @@
       <a href="https://github.com/exist08/liquid-glass-component#readme" rel="noopener">Docs</a> ·
       <a href="https://www.npmjs.com/package/liquid-glass-component" rel="noopener">npm</a>
     </p>
-    <p class="sr-only">
+    <p class="lead">
       LiquidGlass is an open-source React component for Apple-style liquid glass and glassmorphism effects.
       Configure variant (pill, rounded, circle, squircle, sharp), tint, noise type (fBm, Perlin, ridged, curl, value),
       displacement scale, hover scale, blur and wobble animation. Works in React and the Next.js App Router.
@@ -708,6 +717,42 @@
   <!-- ══════════════════════════════════════════════════
        FAQ (mirrors the FAQPage JSON-LD in <head>)
   ══════════════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="section-title">Liquid Glass vs Glassmorphism</h2>
+    <p class="section-desc">Apple's Liquid Glass bends the content behind a surface. Classic glassmorphism only blurs it. On the web there are three common ways to build the effect:</p>
+    <div class="lg-wrap"><table class="lg-table">
+      <thead><tr><th>Approach</th><th>What it does</th><th>Trade-offs</th></tr></thead>
+      <tbody>
+        <tr><td>CSS <code>backdrop-filter: blur()</code></td><td>Frosted glass: blurs the backdrop, no distortion.</td><td>Works everywhere, but looks flat. This is glassmorphism, not liquid glass.</td></tr>
+        <tr><td>SVG <code>feDisplacementMap</code> in <code>backdrop-filter</code> (LiquidGlass)</td><td>Warps the live backdrop with a noise texture, so it refracts like curved glass.</td><td>Tiny and DOM-native: text stays selectable and the element stays a real button or link. Chromium and Firefox only; Safari falls back to a tint.</td></tr>
+        <tr><td>WebGL / canvas shader</td><td>Renders refraction in a shader from a snapshot of the page.</td><td>Very realistic lenses, but heavier, needs a canvas and can lag behind scrolling content.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">How the liquid glass effect works</h2>
+    <ol class="lg-steps">
+      <li><strong>Noise texture.</strong> Each instance makes a small seeded noise image (fBm, Perlin, ridged, curl or value). Red encodes the X offset, green the Y offset.</li>
+      <li><strong>SVG filter.</strong> <code>feImage</code> loads the texture and feeds it to <code>feDisplacementMap</code>, which shifts every backdrop pixel by that amount.</li>
+      <li><strong>Backdrop filter.</strong> The glass layer applies the filter with <code>backdrop-filter: url(#filter)</code>, so whatever sits behind it refracts live as it moves or scrolls.</li>
+      <li><strong>Surface.</strong> A tint, rim and specular highlight sit on top. Your children render above everything and stay fully interactive.</li>
+    </ol>
+    <p class="section-desc" style="margin-top:14px">Using the App Router? Read the <a href="nextjs/" style="color:#a78bfa">liquid glass in Next.js guide</a>.</p>
+  </section>
+
+  <section class="section" aria-labelledby="support-title">
+    <h2 id="support-title" class="section-title">Browser support</h2>
+    <div class="lg-wrap"><table class="lg-table">
+      <thead><tr><th>Browser</th><th>Liquid glass refraction</th></tr></thead>
+      <tbody>
+        <tr><td>Chrome / Edge</td><td>85+</td></tr>
+        <tr><td>Firefox</td><td>103+</td></tr>
+        <tr><td>Safari (macOS / iOS)</td><td>Not yet: renders a tinted glass rectangle without the warp</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <section class="section faq" aria-labelledby="faq-title">
     <h2 id="faq-title" class="section-title">FAQ</h2>
     <details open><summary>What is LiquidGlass?</summary><p>LiquidGlass (<code>liquid-glass-component</code> on npm) is a single React component that renders real liquid-glass refraction using SVG <code>feDisplacementMap</code> inside a <code>backdrop-filter</code>, instead of a flat blurred rectangle.</p></details>
@@ -725,6 +770,7 @@
       <span class="brand">💧 LiquidGlass</span> &middot; MIT licensed &middot; React 18+
     </div>
     <nav aria-label="Footer">
+      <a href="nextjs/">Next.js guide</a>
       <a href="https://github.com/exist08/liquid-glass-component#readme" rel="noopener">Docs</a>
       <a href="https://www.npmjs.com/package/liquid-glass-component" rel="noopener">npm</a>
       <a href="https://github.com/exist08/liquid-glass-component" rel="noopener">GitHub</a>

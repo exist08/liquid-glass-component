@@ -1,0 +1,15 @@
+# LiquidGlass (liquid-glass-component)
+
+> A React and Next.js component that renders liquid glass: it refracts the content behind it with an SVG feDisplacementMap inside backdrop-filter, instead of only blurring it. About 3 KB gzipped, TypeScript, MIT, React 18+.
+
+- Install: `npm install liquid-glass-component`
+- Import: `import { LiquidGlass } from 'liquid-glass-component'`
+- Next.js App Router: render it from a file marked `'use client'`.
+- Browsers: Chrome/Edge 85+, Firefox 103+. Safari shows a tinted rectangle without the warp.
+
+## Docs
+
+- [Live playground](https://exist08.github.io/liquid-glass-component/): tweak every prop and copy the TSX
+- [Next.js guide](https://exist08.github.io/liquid-glass-component/nextjs/): App Router setup, glass navbar, buttons and cards
+- [README and props reference](https://github.com/exist08/liquid-glass-component#readme)
+- [npm package](https://www.npmjs.com/package/liquid-glass-component)

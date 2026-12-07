@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💧 LiquidGlass
+# 💧 LiquidGlass: Liquid Glass for React & Next.js
 
 **Real liquid glass for React & Next.js. One component. Every prop.**
 
@@ -102,6 +102,8 @@ export function Navbar() {
 ```
 
 Then import `<Navbar />` from any server component or layout. Nothing else to set up: no CSS import, no config, no plugin. The Pages Router, Vite, Remix and Create React App work the same way, without the directive.
+
+Full walkthrough (layout, glass buttons and cards, Safari fallback): **[Liquid glass in Next.js guide](https://exist08.github.io/liquid-glass-component/nextjs/)**.
 
 ---
 
